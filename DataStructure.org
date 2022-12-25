@@ -1,0 +1,27 @@
+#+TITLE: YcChat 데이터 구조
+#+AUTHOR: YeongCheon Kim
+#+DATE: 2022-12-25
+
+* Redis Data Structure
+** Chat Room Members
+- key pattern: ~ycchat::rooms::{roomId}::members~
+- type: sorted set(~ZSET~)
+- value: ~userId~
+- score: ~createdAt~
+** Chat Rooms
+- key pattern: ~ycchat::members::{userId}:rooms~
+- type: sorted set(~ZSET~)
+- value: ~roomId~
+- score: ~createdAt~
+** Chat Messages
+- key pattern: ~ycchat::room::{roomId}::messages~
+- type: sorted set(~ZSET~)
+- value: ~messageId~
+- score: ~createdAt~
+** Readed Message
+각 유저별로 채팅방에서 마지막으로 읽은 메세지 아이디를 저장.
+
+- key pattern: ~ycchat::room::{roomId}::readed~
+- type: ~Hash~
+- field: ~userID~
+- value: ~messageId~ (last readed message id)

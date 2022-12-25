@@ -6,22 +6,27 @@
 ** Chat Room Members
 - key pattern: ~ycchat::rooms::{roomId}::members~
 - type: sorted set(~ZSET~)
-- value: ~userId~
+- value: ~UserId~
 - score: ~createdAt~
 ** Chat Rooms
 - key pattern: ~ycchat::members::{userId}:rooms~
 - type: sorted set(~ZSET~)
-- value: ~roomId~
+- value: ~RoomId~
 - score: ~createdAt~
 ** Chat Messages
 - key pattern: ~ycchat::room::{roomId}::messages~
 - type: sorted set(~ZSET~)
-- value: ~messageId~
+- value: ~MessageId~
 - score: ~createdAt~
 ** Readed Message
 각 유저별로 채팅방에서 마지막으로 읽은 메세지 아이디를 저장.
 
 - key pattern: ~ycchat::room::{roomId}::readed~
 - type: ~Hash~
-- field: ~userID~
-- value: ~messageId~ (last readed message id)
+- field: ~UserID~
+- value: ~MessageId~ (last readed message id)
+** Latest Message
+- key pattern: ~ycchat::room::{roomId}::latestMessage~
+- type: ~String~
+- value: ~UserId~
+

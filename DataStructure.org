@@ -3,6 +3,10 @@
 #+DATE: 2022-12-25
 
 * Redis Data Structure
+** Member
+- key pattern: ~ycchat::members::{UserId}~
+- type: ~Strings~
+- value: ~ChatUser~ (protobuf)
 ** Chat Room Members
 - key pattern: ~ycchat::rooms::{roomId}::members~
 - type: sorted set(~ZSET~)
@@ -13,11 +17,19 @@
 - type: sorted set(~ZSET~)
 - value: ~RoomId~
 - score: ~createdAt~
+** Chat Room
+- key pattern: ~ycchat::room::{roomId}~
+- type: ~Strings~
+- value: ~ChatRoom~ (protobuf)
 ** Chat Messages
 - key pattern: ~ycchat::room::{roomId}::messages~
 - type: sorted set(~ZSET~)
 - value: ~MessageId~
 - score: ~createdAt~
+** Chat Message
+- key pattern: ~ycchat::room::{roomId}::messages::{messageId}~
+- type: ~Strings~
+- value: ~ChatMessage~ (protobuf)
 ** Readed Message
 각 유저별로 채팅방에서 마지막으로 읽은 메세지 아이디를 저장.
 
@@ -28,5 +40,5 @@
 ** Latest Message
 - key pattern: ~ycchat::room::{roomId}::latestMessage~
 - type: ~String~
-- value: ~UserId~
+- value: ~MessageId~
 

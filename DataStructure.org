@@ -4,45 +4,45 @@
 
 * Redis Data Structure
 ** Member
-- key pattern: ~ycchat::members::{UserId}~
+- key pattern: ~ycchat:members:{UserId}~
 - type: ~Strings~
 - value: ~ChatUser~ (protobuf)
 ** Chat Room Members
-- key pattern: ~ycchat::rooms::{roomId}::members~
+- key pattern: ~ycchat:rooms:{roomId}:members~
 - type: sorted set(~ZSET~)
 - value: ~UserId~
 - score: ~createdAt~
 ** Chat Rooms
-- key pattern: ~ycchat::members::{userId}:rooms~
+- key pattern: ~ycchat:members:{userId}:rooms~
 - type: sorted set(~ZSET~)
 - value: ~RoomId~
 - score: ~createdAt~
 ** Chat Room
-- key pattern: ~ycchat::room::{roomId}~
+- key pattern: ~ycchat:room:{roomId}~
 - type: ~Strings~
 - value: ~ChatRoom~ (protobuf)
 ** Chat Messages
-- key pattern: ~ycchat::room::{roomId}::messages~
+- key pattern: ~ycchat:room:{roomId}:messages~
 - type: sorted set(~ZSET~)
 - value: ~MessageId~
 - score: ~createdAt~
 ** Chat Message
-- key pattern: ~ycchat::room::{roomId}::messages::{messageId}~
+- key pattern: ~ycchat:room:{roomId}:messages:{messageId}~
 - type: ~Strings~
 - value: ~ChatMessage~ (protobuf)
 ** Readed Message
 각 유저별로 채팅방에서 마지막으로 읽은 메세지 아이디를 저장.
 
-- key pattern: ~ycchat::room::{roomId}::readed~
+- key pattern: ~ycchat:room:{roomId}:readed~
 - type: ~Hash~
 - field: ~UserID~
 - value: ~MessageId~ (last readed message id)
 ** Latest Message
-- key pattern: ~ycchat::room::{roomId}::latestMessage~
+- key pattern: ~ycchat:room:{roomId}:latestMessage~
 - type: ~String~
 - value: ~MessageId~
 ** Unread Message Count per Chat Room
 유저의 각 채팅방별 안읽은 메세지 갯수
-- key pattern: ~ycchat::members::{userId}:rooms::{roomId}::unreadCount~
+- key pattern: ~ycchat:members:{userId}:rooms:{roomId}:unreadCount~
 - type: ~String~
 - value: ~Number~

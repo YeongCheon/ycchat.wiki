@@ -22,13 +22,13 @@
 - type: ~Strings~
 - value: ~ChatRoom~ (protobuf)
 ** Chat Messages
-- key pattern: ~ycchat:room:{roomId}:messages~
+- key pattern: ~ycchat:room:{roomId}:messages:latest~
 - type: sorted set(~ZSET~)
 - value: ~MessageId~
 - score: ~createdAt~
 ** Chat Message
-- key pattern: ~ycchat:room:{roomId}:messages:{messageId}~
-- type: ~Strings~
+- key pattern: ~ycchat:room:{roomId}:messages~
+- type: ~Hash~
 - value: ~ChatMessage~ (protobuf)
 ** Readed Message
 각 유저별로 채팅방에서 마지막으로 읽은 메세지 아이디를 저장.
